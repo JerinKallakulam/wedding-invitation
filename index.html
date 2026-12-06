@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f3ed">
+    <title>Jerin & Nimmy — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <audio id="weddingMusic" loop preload="metadata">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicButton" class="music-button" type="button" aria-label="Play music" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">♪</span>
+        <span class="music-label">Play music</span>
+    </button>
+
+    <main class="invitation">
+        <div class="floral floral-left" aria-hidden="true">✦</div>
+        <div class="floral floral-right" aria-hidden="true">✦</div>
+
+        <section class="invitation-header">
+            <p class="eyebrow">Together with our families</p>
+            <div class="names">
+                <h1>Jerin</h1>
+                <span class="ampersand">&amp;</span>
+                <h1>Nimmy</h1>
+            </div>
+            <p class="ornament" aria-hidden="true"><span></span> ❦ <span></span></p>
+            <p class="invitation-title">invite you to celebrate our wedding</p>
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <section class="details" aria-label="Wedding details">
+            <h2>The Celebration</h2>
+            <p class="date">Date to be announced</p>
+            <p class="location">Venue to be announced</p>
+        </section>
+
+        <p class="closing">We cannot wait to share this beautiful beginning with you.</p>
+
+        <button id="openButton" class="open-button" type="button">
+            View Invitation
+        </button>
+
+        <section class="rsvp" aria-labelledby="rsvp-title">
+            <p class="rsvp-kicker">Kindly respond</p>
+            <h2 id="rsvp-title">Will you join us?</h2>
+
+            <div class="rsvp-buttons">
+                <button id="yesButton" class="response-button yes-button" type="button">Joyfully accept <span>♥</span></button>
+                <button id="noButton" class="response-button no-button" type="button">Sadly decline</button>
+            </div>
+
+            <p id="responseMessage" class="response-message" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+</body>
+</html>
