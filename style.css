@@ -386,6 +386,9 @@ button:focus-visible {
     .no-button {
         left: 35px;
         top: 72px;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
     }
 }
 
@@ -394,61 +397,4 @@ button:focus-visible {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-}
-
-/* RSVP container */
-.rsvp-buttons {
-    position: relative;
-    width: 400px;
-    height: 220px;
-    margin: 30px auto;
-}
-
-/* Yes button */
-#yesButton {
-    position: absolute;
-    left: 30px;
-    top: 80px;
-
-    padding: 12px 30px;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-/* No button */
-#noButton {
-    position: absolute;
-    left: 220px;
-    top: 80px;
-
-    padding: 12px 30px;
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-
-    transition: left 0.12s ease, top 0.12s ease;
-}
-
-/* Hover effects */
-#yesButton:hover {
-    background-color: #388e3c;
-}
-
-#noButton:hover {
-    background-color: #c0392b;
-}
-
-/* Response message */
-#responseMessage {
-    text-align: center;
-    font-size: 20px;
-    color: #4CAF50;
-    margin-top: 20px;
 }
