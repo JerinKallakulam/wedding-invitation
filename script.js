@@ -4,37 +4,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const noButton = document.getElementById("noButton");
     const responseMessage = document.getElementById("responseMessage");
     const buttonArea = document.querySelector(".rsvp-buttons");
+    const declinePopup = document.getElementById("declinePopup");
+    const declineTitle = document.getElementById("declineTitle");
+    const popupClose = document.getElementById("popupClose");
     const weddingMusic = document.getElementById("weddingMusic");
 
-    const playMusicOnInteraction = async () => {
-        weddingMusic.muted = false;
-        weddingMusic.volume = 0.7;
+    const playMusic = async () => {
         try {
+            weddingMusic.muted = false;
+            weddingMusic.volume = 0.7;
             await weddingMusic.play();
         } catch (error) {
-            // Browsers may block audio until another interaction.
+            // Mobile browsers may require another direct touch.
         }
     };
 
-    // Muted autoplay starts without a visible control. The first gesture enables sound.
-    weddingMusic.play().catch(() => {});
-    document.addEventListener("pointerdown", playMusicOnInteraction, { once: true });
-    document.addEventListener("keydown", playMusicOnInteraction, { once: true });
+    document.addEventListener("pointerdown", playMusic, { once: true, passive: true });
+    document.addEventListener("touchstart", playMusic, { once: true, passive: true });
 
     openButton.addEventListener("click", () => {
+        playMusic();
         document.querySelector(".rsvp").scrollIntoView({
             behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
                 ? "auto"
                 : "smooth",
             block: "center"
         });
-
         openButton.textContent = "With love, Jerin & Nimmy";
     });
 
     yesButton.addEventListener("click", () => {
+        playMusic();
+        declinePopup.hidden = true;
         responseMessage.textContent = "Yay — we cannot wait to celebrate with you! ♥";
-        responseMessage.classList.remove("hidden");
         yesButton.innerHTML = "We will celebrate together <span>♥</span>";
         noButton.style.opacity = "0";
         noButton.style.pointerEvents = "none";
@@ -53,74 +55,58 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    const ESCAPE_DELAY = 120;
-    let lastEscapeTime = 0;
+    const showDeclinePopup = (message) => {
+        declineTitle.textContent = message;
+        declinePopup.hidden = false;
+    };
 
-    const moveNoButton = (pointerX = null, pointerY = null) => {
-        const now = Date.now();
-        if (now - lastEscapeTime < ESCAPE_DELAY) return;
+    popupClose.addEventListener("click", () => {
+        declinePopup.hidden = true;
+    });
 
+    const moveNoButton = () => {
         const noRect = noButton.getBoundingClientRect();
         const yesRect = yesButton.getBoundingClientRect();
         const areaRect = buttonArea.getBoundingClientRect();
         const maxX = Math.max(0, areaRect.width - noRect.width);
         const maxY = Math.max(0, areaRect.height - noRect.height);
 
-        for (let attempt = 0; attempt < 80; attempt += 1) {
+        for (let attempt = 0; attempt < 100; attempt += 1) {
             const newX = Math.random() * maxX;
             const newY = Math.random() * maxY;
             const left = areaRect.left + newX;
             const top = areaRect.top + newY;
 
             const overlapsYes =
-                left < yesRect.right + 24 &&
-                left + noRect.width > yesRect.left - 24 &&
-                top < yesRect.bottom + 24 &&
-                top + noRect.height > yesRect.top - 24;
-
-            if (pointerX !== null && pointerY !== null) {
-                const candidateCenterX = left + noRect.width / 2;
-                const candidateCenterY = top + noRect.height / 2;
-                if (Math.hypot(pointerX - candidateCenterX, pointerY - candidateCenterY) < 100) {
-                    continue;
-                }
-            }
+                left < yesRect.right + 18 &&
+                left + noRect.width > yesRect.left - 18 &&
+                top < yesRect.bottom + 18 &&
+                top + noRect.height > yesRect.top - 18;
 
             if (!overlapsYes) {
                 noButton.style.left = `${newX}px`;
                 noButton.style.top = `${newY}px`;
-                lastEscapeTime = now;
                 return;
             }
         }
     };
 
-    buttonArea.addEventListener("pointermove", (event) => {
-        if (event.pointerType === "touch") return;
-
-        const noRect = noButton.getBoundingClientRect();
-        const noCenterX = noRect.left + noRect.width / 2;
-        const noCenterY = noRect.top + noRect.height / 2;
-
-        if (Math.hypot(event.clientX - noCenterX, event.clientY - noCenterY) < 150) {
-            moveNoButton(event.clientX, event.clientY);
-        }
-    });
-
-    noButton.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-        moveNoButton(event.clientX, event.clientY);
-    });
-
-    noButton.addEventListener("touchmove", (event) => {
-        event.preventDefault();
-        const touch = event.touches[0];
-        if (touch) moveNoButton(touch.clientX, touch.clientY);
-    }, { passive: false });
+    let declineAttempt = 0;
 
     noButton.addEventListener("click", (event) => {
         event.preventDefault();
-        moveNoButton(event.clientX, event.clientY);
-        responseMessage.textContent = "We will miss you, and send you all our love.";
+        playMusic();
+        declineAttempt += 1;
+
+        if (declineAttempt === 1) {
+            moveNoButton();
+            showDeclinePopup("Are you sure? We would love to celebrate with you! ❤️");
+        } else if (declineAttempt === 2) {
+            moveNoButton();
+            showDeclinePopup("Wait — there will be cake, chocolates, and wonderful memories. Will you reconsider? 🍰🍫");
+        } else {
+            declinePopup.hidden = true;
+            responseMessage.textContent = "We will miss you, and send you all our love.";
+        }
     });
 });
