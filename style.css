@@ -1,400 +1,112 @@
-:root {
-    --ink: #2f3a32;
-    --sage: #71836f;
-    --sage-dark: #52634f;
-    --rose: #a86f69;
-    --paper: #fdfbf7;
-    --gold: #b69a66;
-}
+document.addEventListener("DOMContentLoaded", () => {
+    const openButton = document.getElementById("openButton");
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+    const responseMessage = document.getElementById("responseMessage");
+    const buttonArea = document.querySelector(".rsvp-buttons");
+    const declinePopup = document.getElementById("declinePopup");
+    const declineTitle = document.getElementById("declineTitle");
+    const popupClose = document.getElementById("popupClose");
+    const weddingMusic = document.getElementById("weddingMusic");
 
-* {
-    box-sizing: border-box;
-}
+    const playMusic = async () => {
+        try {
+            weddingMusic.muted = false;
+            weddingMusic.volume = 0.7;
+            await weddingMusic.play();
+        } catch (error) {
+            // Mobile browsers may require another direct touch.
+        }
+    };
 
-body {
-    min-height: 100vh;
-    margin: 0;
-    padding: 32px 16px;
-    display: grid;
-    place-items: center;
-    color: var(--ink);
-    background:
-        radial-gradient(circle at 15% 20%, rgba(182, 154, 102, 0.12), transparent 25%),
-        radial-gradient(circle at 85% 80%, rgba(113, 131, 111, 0.15), transparent 28%),
-        #f3efe7;
-    font-family: "Montserrat", sans-serif;
-}
+    document.addEventListener("pointerdown", playMusic, { once: true, passive: true });
+    document.addEventListener("touchstart", playMusic, { once: true, passive: true });
 
-.invitation {
-    position: relative;
-    width: min(680px, 100%);
-    min-height: 820px;
-    overflow: hidden;
-    padding: 72px 64px 58px;
-    text-align: center;
-    background:
-        linear-gradient(rgba(255,255,255,0.82), rgba(255,255,255,0.82)),
-        repeating-linear-gradient(45deg, transparent 0 18px, rgba(182,154,102,0.025) 18px 19px),
-        var(--paper);
-    border: 1px solid rgba(182, 154, 102, 0.42);
-    border-radius: 2px;
-    box-shadow: 0 24px 70px rgba(70, 64, 52, 0.16);
-}
+    openButton.addEventListener("click", () => {
+        playMusic();
+        document.querySelector(".rsvp").scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            block: "center"
+        });
+        openButton.textContent = "With love, Jerin & Nimmy";
+    });
 
-.invitation::before,
-.invitation::after {
-    content: "";
-    position: absolute;
-    inset: 14px;
-    pointer-events: none;
-    border: 1px solid rgba(182, 154, 102, 0.28);
-}
+    yesButton.addEventListener("click", () => {
+        playMusic();
+        declinePopup.hidden = true;
+        responseMessage.textContent = "Yay — we cannot wait to celebrate with you! ♥";
+        yesButton.innerHTML = "We will celebrate together <span>♥</span>";
+        noButton.style.opacity = "0";
+        noButton.style.pointerEvents = "none";
 
-.invitation::after {
-    inset: 20px;
-    border: 0;
-    border-top: 1px solid rgba(182, 154, 102, 0.12);
-    border-bottom: 1px solid rgba(182, 154, 102, 0.12);
-}
+        for (let i = 0; i < 18; i += 1) {
+            const petal = document.createElement("span");
+            const buttonRect = yesButton.getBoundingClientRect();
+            petal.className = "celebration-petal";
+            petal.textContent = i % 3 === 0 ? "♥" : "✦";
+            petal.style.left = `${buttonRect.left + buttonRect.width / 2}px`;
+            petal.style.top = `${buttonRect.top + buttonRect.height / 2}px`;
+            petal.style.setProperty("--x", `${Math.random() * 220 - 110}px`);
+            petal.style.setProperty("--delay", `${Math.random() * 0.25}s`);
+            document.body.appendChild(petal);
+            window.setTimeout(() => petal.remove(), 1400);
+        }
+    });
 
-.floral {
-    position: absolute;
-    color: rgba(113, 131, 111, 0.24);
-    font-size: 88px;
-    line-height: 1;
-}
+    const showDeclinePopup = (message) => {
+        declineTitle.textContent = message;
+        declinePopup.hidden = false;
+    };
 
-.floral-left {
-    left: 28px;
-    bottom: 20px;
-    transform: rotate(-35deg);
-}
+    popupClose.addEventListener("click", () => {
+        declinePopup.hidden = true;
+    });
 
-.floral-right {
-    right: 28px;
-    top: 18px;
-    transform: rotate(145deg);
-}
+    const moveNoButton = () => {
+        const noRect = noButton.getBoundingClientRect();
+        const yesRect = yesButton.getBoundingClientRect();
+        const areaRect = buttonArea.getBoundingClientRect();
+        const maxX = Math.max(0, areaRect.width - noRect.width);
+        const maxY = Math.max(0, areaRect.height - noRect.height);
 
-.invitation-header,
-.details,
-.rsvp {
-    position: relative;
-    z-index: 1;
-}
+        for (let attempt = 0; attempt < 100; attempt += 1) {
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            const left = areaRect.left + newX;
+            const top = areaRect.top + newY;
 
-.eyebrow,
-.rsvp-kicker {
-    margin: 0 0 20px;
-    color: var(--gold);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-}
+            const overlapsYes =
+                left < yesRect.right + 18 &&
+                left + noRect.width > yesRect.left - 18 &&
+                top < yesRect.bottom + 18 &&
+                top + noRect.height > yesRect.top - 18;
 
-.names {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-}
+            if (!overlapsYes) {
+                noButton.style.left = `${newX}px`;
+                noButton.style.top = `${newY}px`;
+                return;
+            }
+        }
+    };
 
-.names h1 {
-    margin: 0;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(58px, 12vw, 82px);
-    font-weight: 500;
-    line-height: 0.95;
-}
+    let declineAttempt = 0;
 
-.ampersand {
-    color: var(--gold);
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 40px;
-    font-style: italic;
-}
+    noButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        playMusic();
+        declineAttempt += 1;
 
-.ornament {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 24px 0 12px;
-    color: var(--gold);
-}
-
-.ornament span {
-    width: 58px;
-    height: 1px;
-    background: var(--gold);
-}
-
-.invitation-title {
-    margin: 0;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 24px;
-    letter-spacing: 0.04em;
-}
-
-.divider {
-    width: 1px;
-    height: 42px;
-    margin: 34px auto;
-    background: linear-gradient(transparent, var(--gold), transparent);
-}
-
-.details h2,
-.rsvp h2 {
-    margin: 0 0 12px;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 31px;
-    font-weight: 500;
-}
-
-.date,
-.location,
-.closing {
-    margin: 6px 0;
-    color: #667064;
-}
-
-.date {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 25px;
-    color: var(--ink);
-}
-
-.location {
-    font-size: 13px;
-    letter-spacing: 0.08em;
-}
-
-.closing {
-    max-width: 430px;
-    margin: 28px auto 18px;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 19px;
-    font-style: italic;
-}
-
-.open-button,
-.response-button {
-    border: 0;
-    font-family: "Montserrat", sans-serif;
-    cursor: pointer;
-}
-
-.open-button {
-    min-width: 180px;
-    margin: 4px 0 30px;
-    padding: 13px 22px;
-    color: white;
-    background: var(--sage);
-    border: 1px solid var(--sage);
-    border-radius: 999px;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: 180ms ease;
-}
-
-.open-button:hover {
-    background: var(--sage-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(82, 99, 79, 0.18);
-}
-
-.rsvp {
-    min-height: 165px;
-}
-
-.rsvp-kicker {
-    margin-bottom: 8px;
-}
-
-.rsvp h2 {
-    font-size: 28px;
-}
-
-.rsvp-buttons {
-    position: relative;
-    width: 400px;
-    height: 72px;
-    max-width: 100%;
-    margin: 18px auto 0;
-}
-
-.response-button {
-    position: absolute;
-    top: 10px;
-    min-width: 170px;
-    padding: 13px 20px;
-    border-radius: 999px;
-    font-size: 13px;
-    transition: left 0.22s cubic-bezier(.2,.8,.2,1), top 0.22s cubic-bezier(.2,.8,.2,1),
-                transform 180ms ease, background 180ms ease;
-}
-
-.yes-button {
-    left: 18px;
-    color: white;
-    background: var(--sage);
-}
-
-.yes-button span {
-    color: #f4d4ce;
-}
-
-.yes-button:hover {
-    background: var(--sage-dark);
-    transform: translateY(-2px);
-}
-
-.no-button {
-    left: 212px;
-    color: #7d5e5a;
-    background: transparent;
-    border: 1px solid rgba(168, 111, 105, 0.5);
-}
-
-.no-button:hover {
-    background: rgba(168, 111, 105, 0.08);
-}
-
-.response-message {
-    min-height: 26px;
-    margin: 10px 0 0;
-    color: var(--sage-dark);
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 20px;
-    transition: opacity 180ms ease, transform 180ms ease;
-}
-
-.response-message.hidden {
-    opacity: 0;
-    transform: translateY(4px);
-}
-
-button:focus-visible {
-    outline: 3px solid rgba(182, 154, 102, 0.55);
-    outline-offset: 4px;
-}
-
-.music-button {
-    position: fixed;
-    right: 22px;
-    bottom: 22px;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-height: 48px;
-    padding: 8px 16px 8px 9px;
-    color: var(--ink);
-    background: rgba(253, 251, 247, 0.94);
-    border: 1px solid rgba(182, 154, 102, 0.5);
-    border-radius: 999px;
-    box-shadow: 0 10px 30px rgba(70, 64, 52, 0.16);
-    backdrop-filter: blur(8px);
-    font-family: "Montserrat", sans-serif;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.music-icon {
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    color: white;
-    background: var(--sage);
-    border-radius: 50%;
-}
-
-.music-button.is-playing .music-icon {
-    animation: musicPulse 1.8s ease-in-out infinite;
-}
-
-@keyframes celebrate {
-    0% {
-        opacity: 0;
-        transform: translate(0, 20px) scale(0.6) rotate(0deg);
-    }
-    20% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: translate(var(--x), -160px) scale(1.15) rotate(180deg);
-    }
-}
-
-@keyframes musicPulse {
-    50% {
-        transform: scale(1.08);
-        box-shadow: 0 0 0 7px rgba(113, 131, 111, 0.12);
-    }
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 0;
-    }
-
-    .invitation {
-        min-height: 100vh;
-        padding: 62px 24px 46px;
-        border: 0;
-    }
-
-    .invitation::before {
-        inset: 10px;
-    }
-
-    .names {
-        gap: 8px;
-    }
-
-    .names h1 {
-        font-size: clamp(48px, 16vw, 68px);
-    }
-
-    .ampersand {
-        font-size: 32px;
-    }
-
-    .ornament span {
-        width: 36px;
-    }
-
-    .rsvp-buttons {
-        height: 150px;
-        width: 240px;
-    }
-
-    .response-button {
-        left: 35px;
-        width: 170px;
-    }
-
-    .yes-button {
-        left: 35px;
-        top: 10px;
-    }
-
-    .no-button {
-        left: 35px;
-        top: 72px;
-        touch-action: none;
-        -webkit-user-select: none;
-        user-select: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
+        if (declineAttempt === 1) {
+            moveNoButton();
+            showDeclinePopup("Are you sure? We would love to celebrate with you! ❤️");
+        } else if (declineAttempt === 2) {
+            moveNoButton();
+            showDeclinePopup("Wait — there will be cake, chocolates, and wonderful memories. Will you reconsider? 🍰🍫");
+        } else {
+            declinePopup.hidden = true;
+            responseMessage.textContent = "We will miss you, and send you all our love.";
+        }
+    });
+});
