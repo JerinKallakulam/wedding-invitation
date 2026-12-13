@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f3ed">
-    <title>Jerin & Nimmy — Wedding Invitation</title>
+    <meta name="theme-color" content="#241a38">
+    <title>Jerin &amp; Nimmy — Wedding Invitation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
@@ -13,55 +13,155 @@
 </head>
 
 <body>
-    <audio id="weddingMusic" loop preload="auto">
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    <audio id="weddingMusic" loop preload="none">
+        <source src="music/wedding-song.mp3" type="audio/mpeg">
     </audio>
 
-    <main class="invitation">
-        <div class="floral floral-left" aria-hidden="true">✦</div>
-        <div class="floral floral-right" aria-hidden="true">✦</div>
+    <div class="floating-actions" aria-label="Invitation actions">
+        <button id="musicButton" class="floating-button music-button" type="button" aria-label="Play music" aria-pressed="false">♪</button>
+        <a id="whatsappShare" class="floating-button whatsapp-button" href="#" aria-label="Share invitation on WhatsApp">WhatsApp</a>
+    </div>
 
-        <section class="invitation-header">
-            <p class="eyebrow">Together with our families</p>
-            <div class="names">
-                <h1>Jerin</h1>
-                <span class="ampersand">&amp;</span>
-                <h1>Nimmy</h1>
+    <nav class="top-nav" aria-label="Invitation navigation">
+        <a href="#cover">Home</a>
+        <a href="#couple">Happy Couple</a>
+        <a href="#story">Our Story</a>
+        <a href="#events">When &amp; Where</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#rsvp">RSVP</a>
+    </nav>
+
+    <main>
+        <section id="cover" class="cover-section">
+            <div class="petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cover-card">
+                <p class="cover-save">Save <em>the</em> Date</p>
+                <div class="cover-portraits">
+                    <div class="portrait placeholder-image"><span>GROOM PHOTO</span></div>
+                    <div class="cover-ampersand">&amp;</div>
+                    <div class="portrait placeholder-image"><span>BRIDE PHOTO</span></div>
+                </div>
+                <h1><span>Jerin</span> <i>&amp;</i> <span>Nimmy</span></h1>
+                <div class="ring-divider" aria-hidden="true">◆ <span>•</span> ◆</div>
+                <p class="cover-label">Wedding</p>
+                <p class="cover-date">[WEDDING DATE]</p>
+                <div class="cover-details">
+                    <div><span>Time</span><strong>[WEDDING TIME]</strong></div>
+                    <div><span>Venue</span><strong>[CHURCH / VENUE]</strong></div>
+                </div>
+                <button id="openButton" class="cover-button" type="button">View Invitation <span>♥</span></button>
+                <p class="cover-caption">A love story worth celebrating — your invitation is inside</p>
             </div>
-            <p class="ornament" aria-hidden="true"><span></span> ❦ <span></span></p>
-            <p class="invitation-title">invite you to celebrate our wedding</p>
         </section>
 
-        <div class="divider" aria-hidden="true"></div>
-
-        <section class="details" aria-label="Wedding details">
-            <h2>The Celebration</h2>
-            <p class="date">Date to be announced</p>
-            <p class="location">Venue to be announced</p>
+        <section class="countdown-section" aria-label="Countdown">
+            <p class="section-kicker">Counting every moment</p>
+            <div class="countdown">
+                <div><strong id="days">000</strong><span>Days</span></div>
+                <div><strong id="hours">00</strong><span>Hours</span></div>
+                <div><strong id="minutes">00</strong><span>Minutes</span></div>
+                <div><strong id="seconds">00</strong><span>Seconds</span></div>
+            </div>
         </section>
 
-        <p class="closing">We cannot wait to share this beautiful beginning with you.</p>
-
-        <button id="openButton" class="open-button" type="button">
-            View Invitation
-        </button>
-
-        <section class="rsvp" aria-labelledby="rsvp-title">
-            <p class="rsvp-kicker">Kindly respond</p>
-            <h2 id="rsvp-title">Will you join us?</h2>
-
-            <div class="rsvp-buttons">
-                <button id="yesButton" class="response-button yes-button" type="button">Joyfully accept <span>♥</span></button>
-                <button id="noButton" class="response-button no-button" type="button">Sadly decline</button>
+        <section id="couple" class="content-section couple-section">
+            <p class="section-kicker">Happy Couple</p>
+            <h2>Moments of Love</h2>
+            <div class="couple-grid">
+                <article class="person-card">
+                    <div class="person-photo placeholder-image"><span>GROOM PHOTO</span></div>
+                    <h3>[GROOM NAME]</h3>
+                    <p>[Groom family details and a short description]</p>
+                </article>
+                <div class="couple-heart" aria-hidden="true">♥</div>
+                <article class="person-card">
+                    <div class="person-photo placeholder-image"><span>BRIDE PHOTO</span></div>
+                    <h3>[BRIDE NAME]</h3>
+                    <p>[Bride family details and a short description]</p>
+                </article>
             </div>
+        </section>
+
+        <section id="story" class="content-section story-section">
+            <p class="section-kicker">Our Story</p>
+            <h2>A Journey of Love</h2>
+            <div class="story-grid">
+                <div class="story-photo placeholder-image"><span>STORY PHOTO</span></div>
+                <article>
+                    <h3>Our Love Story</h3>
+                    <p>[Write how you met here.]</p>
+                    <p>[Write how your relationship grew and when you decided to marry.]</p>
+                    <p class="story-signature">Two hearts, one beautiful journey.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="events" class="content-section events-section">
+            <p class="section-kicker">When &amp; Where</p>
+            <h2>The Big Day</h2>
+            <div class="events-grid">
+                <article class="event-card">
+                    <div class="event-photo placeholder-image"><span>ENGAGEMENT PHOTO</span></div>
+                    <h3>Engagement</h3><p>[DATE] · [TIME]</p><p>[Engagement venue]</p><a href="#">View Location</a>
+                </article>
+                <article class="event-card">
+                    <div class="event-photo placeholder-image"><span>PRE-WEDDING PHOTO</span></div>
+                    <h3>[PRE-WEDDING EVENT]</h3><p>[DATE] · [TIME]</p><p>[Event venue]</p><a href="#">View Location</a>
+                </article>
+                <article class="event-card">
+                    <div class="event-photo placeholder-image"><span>WEDDING PHOTO</span></div>
+                    <h3>Wedding</h3><p>[DATE] · [TIME]</p><p>[Wedding venue]</p><a href="#">View Location</a>
+                </article>
+                <article class="event-card">
+                    <div class="event-photo placeholder-image"><span>RECEPTION PHOTO</span></div>
+                    <h3>Wedding Reception</h3><p>[DATE] · [TIME]</p><p>[Reception venue]</p><a href="#">View Location</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section greetings-section">
+            <p class="section-kicker">Greetings</p>
+            <h2>Love &amp; Blessings</h2>
+            <div class="greetings-grid">
+                <blockquote>“[PLACEHOLDER WISH ONE]”<cite>— [Name]</cite></blockquote>
+                <blockquote>“[PLACEHOLDER WISH TWO]”<cite>— [Name]</cite></blockquote>
+            </div>
+        </section>
+
+        <section id="gallery" class="content-section gallery-section">
+            <p class="section-kicker">Our Moments</p>
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item placeholder-image"><span>PHOTO 1</span></div>
+                <div class="gallery-item placeholder-image"><span>PHOTO 2</span></div>
+                <div class="gallery-item placeholder-image"><span>PHOTO 3</span></div>
+                <div class="gallery-item placeholder-image"><span>PHOTO 4</span></div>
+                <div class="gallery-item placeholder-image"><span>PHOTO 5</span></div>
+                <div class="gallery-item placeholder-image"><span>PHOTO 6</span></div>
+            </div>
+            <p class="section-kicker video-kicker">Our Videos</p>
+            <div class="video-placeholder placeholder-image"><span>WEDDING VIDEO PLACEHOLDER</span></div>
+        </section>
+
+        <section id="rsvp" class="content-section rsvp-section">
+            <p class="section-kicker">RSVP</p>
+            <h2>Will You Join Us?</h2>
+            <p>Join us as we begin our new journey together - your presence will mean the world to us.</p>
+
+            <form id="rsvpForm" class="rsvp-form">
+                <label for="guestCount">How many guests will be attending? <span>(including yourself)</span></label>
+                <div class="guest-counter">
+                    <button id="decreaseGuests" type="button" aria-label="Decrease guest count">−</button>
+                    <input id="guestCount" name="guestCount" type="number" min="1" max="20" value="1" required>
+                    <button id="increaseGuests" type="button" aria-label="Increase guest count">+</button>
+                </div>
+                <button id="sendRsvp" class="send-rsvp" type="submit">Send RSVP <span>♥</span></button>
+            </form>
 
             <p id="responseMessage" class="response-message" role="status" aria-live="polite"></p>
         </section>
 
-        <div id="declinePopup" class="decline-popup" role="dialog" aria-modal="true" aria-labelledby="declineTitle" hidden>
-            <button id="popupClose" class="popup-close" type="button" aria-label="Close message">×</button>
-            <p id="declineTitle" class="decline-popup-title"></p>
-        </div>
+        <footer><p>[COMPLIMENTARY NAME]</p><p>Wedding Love Happiness Forever Memories</p></footer>
     </main>
 </body>
 </html>
